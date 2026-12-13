@@ -922,7 +922,7 @@
     <!-- 4-B) ADMIN PANEL OVERLAY (F12) -->
     <div id="adminPanelOverlay" class="overlay hidden">
       <h2 style="color:#e9d5ff; text-shadow:0 0 14px #a855f7;">アドミンパネル</h2>
-      <div class="tagline" style="color:#d8b4fe;">管理者専用デバッグ＆チートメニュー（F12で開閉）</div>
+      <div class="tagline" style="color:#d8b4fe;">管理者専用デバッグ＆チートメニュー（F12 または / キーで開閉）</div>
       <div class="admin-panel-box">
         <div class="admin-row">
           <span>無敵バリア</span>
@@ -2742,7 +2742,7 @@ function submitAdminCode() {
     updatePhantasmBadgeUI();
     updateBugBossBadgeUI();
     statusEl.style.color = '#86efac';
-    statusEl.textContent = '認証完了：管理者権限が有効になり、全ステージが開放されました（F12でアドミンパネル表示）。';
+    statusEl.textContent = '認証完了：管理者権限が有効になり、全ステージが開放されました（F12 または / キーでアドミンパネル表示）。';
     if (!document.getElementById('titleOverlay').classList.contains('hidden')) {
       populateStageSelector(selectedWorkId);
     }
@@ -3301,7 +3301,7 @@ function openSettings() {
   if (game.state === 'PLAYING' && !game.paused) game.paused = true;
   updateKeyBindUI();
   if (isAdminUnlocked) {
-    document.getElementById('adminCodeStatus').textContent = '管理者権限：有効（全ステージ開放中・F12でアドミンパネル）';
+    document.getElementById('adminCodeStatus').textContent = '管理者権限：有効（全ステージ開放中・F12 または / キーでアドミンパネル）';
   }
   document.getElementById('settingsOverlay').classList.remove('hidden');
 }
@@ -3375,7 +3375,7 @@ function isMoveKey(code, dir) {
 window.addEventListener('keydown', (e) => {
   const code = e.code;
 
-  if (code === 'F12' && isAdminUnlocked) {
+  if ((code === 'F12' || code === 'Slash' || e.key === '/') && isAdminUnlocked && document.activeElement?.tagName !== 'INPUT') {
     e.preventDefault();
     toggleAdminPanel();
     return;
